@@ -70,7 +70,7 @@ export default function Assistant({ bp }: { bp?: Blueprint }) {
     if (m === 'type') setTimeout(() => field.current?.focus(), 0);
   };
   useEffect(() => { const live = now; live.current.gone = false; if (!live.current.id) made = ''; return () => { live.current.gone = true; }; }, []);
-  useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight, behavior: 'smooth' }); }, [msgs, busy, voice.live]);
+  useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight, behavior: 'smooth' }); }, [msgs, busy, voice.live, voice.trouble]);
 
   const mic = () => { if (!mode) return begin('voice'); if (voice.on === 'listening') return voice.finish(); if (mode !== 'voice') { now.current.mode = 'voice'; setMode('voice'); } voice.listen(); };
   const send = () => { if (!text.trim() || busy) return; voice.hush(); if (!mode) { now.current.mode = 'type'; setMode('type'); } hear(text); };
