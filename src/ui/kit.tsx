@@ -24,7 +24,7 @@ export function Unit({ value, unit, onChange, label, placeholder, off, bad, widt
 }
 
 /** Keeps Tab inside the dialog, closes on Escape, gives focus back afterwards. */
-function useDialog(onClose?: () => void) {
+export function useDialog(onClose?: () => void) {
   const ref = useRef<HTMLDivElement>(null), close = useRef(onClose); close.current = onClose;
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null; ref.current?.focus();

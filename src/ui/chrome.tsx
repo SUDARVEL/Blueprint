@@ -1,22 +1,24 @@
 import { useState, type ReactNode } from 'react';
-import { Bell, CalendarDays, Check, ChevronDown, ChevronLeft, CircleCheck, MinClock, Hash, Link2, Pencil, Share2, Trophy } from './icons';
+import { CircleHelp, Bell, CalendarDays, Check, ChevronDown, ChevronLeft, CircleCheck, MinClock, Hash, Link2, Pencil, Share2, Trophy } from './icons';
 import type { Blueprint, Content } from '../lib/types';
 import { courseOf, courseTitle, EXAMS } from '../lib/course';
 import { bpTitle, num, totals } from '../lib/model';
 import { firstVisitState, sampleState, setState, useStore } from '../lib/store';
 import { Anchor, anchorOf, Btn, Chip, copy, Link, Pop, toast } from './kit';
 import { force, href, nav } from './router';
+import { resetTips, showTips } from './tour';
 
 export function Account() {
   const [at, set] = useState<Anchor | null>(null);
   const go = (f: () => void) => () => { set(null); f(); };
-  return <><button type="button" className="avatar" aria-label="Your account" onClick={e => set(anchorOf(e.currentTarget))}>FA</button>
+  return <><button type="button" className="avatar" data-tour="account" aria-label="Your account" onClick={e => set(anchorOf(e.currentTarget))}>FA</button>
     {at && <Pop at={at} width={280} end className="menu" label="Account" onClose={() => set(null)}>
       <div className="hd"><b className="ink">Dr. Fatima</b><div className="t12 subtle">Course coordinator</div></div>
       <button type="button" onClick={go(() => nav('author'))}>Switch to Assessment Author</button>
+      <button type="button" onClick={go(showTips)}>Show tips for this page</button>
       <button type="button" onClick={go(() => nav('usage'))}>Blueprint usage</button>
       <button type="button" onClick={go(() => { setState(sampleState); force('home'); toast('Sample data is back'); })}>Reset sample data</button>
-      <button type="button" onClick={go(() => { setState(firstVisitState); force('home'); toast('Showing a first visit'); })}>Start as a first visit</button>
+      <button type="button" onClick={go(() => { setState(firstVisitState); resetTips(); force('home'); toast('Showing a first visit'); })}>Start as a first visit</button>
     </Pop>}</>;
 }
 export const NoticeIcon = ({ kind }: { kind: string }) => <span className="tile" style={{ width: 32, height: 32, borderRadius: 8, background: kind === 'year' ? '#f0fdf4' : '#eef2ff', color: kind === 'year' ? '#16a34a' : '#4338ca' }}>{kind === 'year' ? <CalendarDays size={16} /> : <Bell size={16} />}</span>;
@@ -28,7 +30,7 @@ export function BellButton() {
       {list.length ? list.map(n => <div key={n.id} className="row g12" style={{ padding: '10px 14px', borderTop: '1px solid var(--line)' }}><NoticeIcon kind={n.kind} /><div><div className="ink">{n.text}</div><div className="t12 subtle">{n.when}</div></div></div>) : <div className="t13 subtle" style={{ padding: 14 }}>No notifications yet</div>}</Pop>}</>;
 }
 export const Nav = ({ on }: { on: 'home' | 'blueprints' }) => <header className="nav"><a className="logo" href="#home"><i><Check size={15} strokeWidth={3} /></i>DigiAssess</a><a className={on === 'home' ? 'on' : ''} href="#home">Home</a><a className={on === 'blueprints' ? 'on' : ''} href="#blueprints">Blueprints</a><span className="right" /><BellButton /><Account /></header>;
-export const Nav2 = ({ on = 'blueprints' }: { on?: string }) => <header className="nav2"><a className="brand" href="#home">DigiAssess</a>{[['home', 'Home'], ['author', 'Assessments'], ['bank', 'Question bank'], ['blueprints', 'Blueprints']].map(([k, t]) => <a key={k} className={on === k ? 'on' : ''} href={`#${k}`}>{t}</a>)}</header>;
+export const Nav2 = ({ on = 'blueprints' }: { on?: string }) => <header className="nav2"><a className="brand" href="#home">DigiAssess</a>{[['home', 'Home'], ['author', 'Assessments'], ['bank', 'Question bank'], ['blueprints', 'Blueprints']].map(([k, t]) => <a key={k} className={on === k ? 'on' : ''} href={`#${k}`}>{t}</a>)}<button type="button" className="link row g6 right t13" onClick={showTips}><CircleHelp size={16} />Show tips</button></header>;
 
 export function Share({ caret }: { caret?: boolean }) {
   const [at, set] = useState<Anchor | null>(null);
