@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Bell, ChevronDown, FileText, Landmark, Menu, Pencil, Plus, Save, Sparkle, SquareCheckBig, Trash2 } from '../ui/icons-author';
+import { Bell, ChevronDown, FileText, Landmark, Menu, Pencil, Plus, Save, SquareCheckBig, Trash2 } from '../ui/icons-author';
 import type { Blueprint } from '../lib/types';
 import { COURSES, courseOf, courseTitle, EXAMS, YEARS } from '../lib/course';
 import { totals, TYPE_SHORT } from '../lib/model';
 import { bpShort, itemCount, itemsFrom, itemWritten, newItem, newPaper, paperRows } from '../lib/paper';
 import { setState, syncUsage, updateBp, useStore, when } from '../lib/store';
-import { Anchor, anchorOf, Ask, Btn, CheckBox, Chip, Close, Dialog, Empty, Link, Pop, Select, toast } from '../ui/kit';
+import { AiMark, Anchor, anchorOf, Ask, Btn, CheckBox, Chip, Close, Dialog, Empty, Link, Pop, Select, toast } from '../ui/kit';
 import { nav } from '../ui/router';
 import { showTips } from '../ui/tour';
 
@@ -29,7 +29,7 @@ export function HowTo({ bp, start = 'write', back, onBack, onGo, onClose }: { bp
   const [how, set] = useState<How>(start), [match, setMatch] = useState(!!bp), k = bp && counts(bp);
   const opts: [How, React.ReactNode, string, string, string, string, string][] = [['write', <Pencil key="i" size={15} color="#1565c0" />, '#e8f0fe', '1 · Write new questions', match ? 'Type each question yourself. With a blueprint, empty items are made and already mapped for you.' : 'Type each question yourself and map it as you go.', match ? 'Item types · counts · marks · time · CLO, topic, level on every item (and every CSAQ sub-question)' : 'Marks shared equally', 'Type each question and its answer key'],
     ['bank', <Landmark key="i" size={15} color="#0d7373" />, '#e5f7f5', '2 · From question bank or old assessments', 'Take used (old) questions, new (never used) ones, or a mix. You tick every question – nothing is added on its own.', match ? 'Matching by item type, CLO, topic, category · year rules · quality filters' : 'Search and filters', 'Choose used, new or a mix · tick the questions you want · close and come back any time'],
-    ['heba', <Sparkle key="i" size={15} color="#6d28d9" fill="#6d28d9" />, '#f3efff', '3 · AI-powered (HEBA.ai)', match ? 'HEBA.ai generates or selects every item, maps it, and checks it against the blueprint.' : 'HEBA.ai needs a blueprint, so it knows what each question must be. Tick “Match questions” to use it.', 'Questions · answer keys · CLO/topic/category mapping · a match check against the blueprint', 'Review what HEBA.ai suggests and accept or change it']];
+    ['heba', <AiMark key="i" size={16} />, '#e8f1fb', '3 · AI-powered (HEBA.ai)', match ? 'HEBA.ai generates or selects every item, maps it, and checks it against the blueprint.' : 'HEBA.ai needs a blueprint, so it knows what each question must be. Tick “Match questions” to use it.', 'Questions · answer keys · CLO/topic/category mapping · a match check against the blueprint', 'Review what HEBA.ai suggests and accept or change it']];
   const off = (h: How) => h === 'heba' && !match;
   return <Dialog author label="How do you want to add the questions?" width={684} onClose={onClose}><div className="col g14" style={{ padding: '20px 22px' }}><div className="row g12 top"><FileText size={20} color="#1565c0" style={{ marginTop: 3 }} /><div className="grow"><h2 className="t18">How do you want to add the questions?</h2><div className="t13 subtle">{bp && k ? `Blueprint: ${bpShort(bp)} · ${k.n} items · ${k.t.marks} marks · ${k.t.time} min` : 'No blueprint – start from scratch'}</div></div><Close onClick={onClose} /></div>
     {bp && <div className="row g10 top" style={{ background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: 6, padding: 12 }}><CheckBox on={match} label={`Match questions to ${bpShort(bp)}`} onChange={v => { setMatch(v); if (!v && how === 'heba') set('write'); }} /><div><b className="ink">Match questions to {bpShort(bp)}</b><div className="t12 muted">Optional. Questions are filtered to fit each blueprint row and checked against it. Untick to add questions freely, with no blueprint.</div></div></div>}

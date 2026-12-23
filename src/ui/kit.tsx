@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import { Check, ChevronDown, CircleCheck, Info, Minus, X } from './icons';
 
 type B = ButtonHTMLAttributes<HTMLButtonElement> & { pri?: boolean; sm?: boolean };
@@ -76,3 +76,10 @@ export function Toaster() {
 }
 export const Empty = ({ title, children }: { title: string; children?: ReactNode }) => <div className="col g6 center" style={{ padding: '40px 24px', alignItems: 'center' }}><b className="ink t15">{title}</b><div className="t13 subtle" style={{ maxWidth: 500 }}>{children}</div></div>;
 export async function copy(text: string) { try { await navigator.clipboard.writeText(text); toast('Link copied'); } catch { toast('Copy is blocked here. Copy the address from the browser bar.', true); } }
+
+/** The HEBA.ai mark: a spark in a blue gradient. */
+export function AiMark({ size = 16 }: { size?: number }) {
+  const id = useId();
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#3a96f0" /><stop offset=".55" stopColor="#0064c8" /><stop offset="1" stopColor="#0b3f9e" /></linearGradient></defs>
+    <path fill={`url(#${id})`} d="M12 1.5c.5 0 .9.3 1 .8l1.2 5.300a3.200 3.200 0 0 0 2.300 2.300l5.200 1.200a1 1 0 0 1 0 1.900l-5.200 1.200a3.200 3.200 0 0 0-2.300 2.300L13 21.700a1 1 0 0 1-2 0l-1.200-5.200a3.200 3.200 0 0 0-2.300-2.300L2.300 13a1 1 0 0 1 0-1.900l5.200-1.200a3.200 3.200 0 0 0 2.300-2.300L11 2.300c.1-.5.500-.8 1-.8Z" /></svg>;
+}
