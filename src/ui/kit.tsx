@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
-import { Check, ChevronDown, CircleCheck, Info, Minus, X } from 'lucide-react';
+import { Check, ChevronDown, CircleCheck, Info, Minus, X } from './icons';
 
 type B = ButtonHTMLAttributes<HTMLButtonElement> & { pri?: boolean; sm?: boolean };
 export const Btn = ({ pri, sm, className = '', ...p }: B) => <button type="button" className={`btn ${pri ? 'pri' : ''} ${sm ? 'sm' : ''} ${className}`} {...p} />;

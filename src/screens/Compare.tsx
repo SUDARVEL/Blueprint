@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, CircleAlert } from 'lucide-react';
+import { Check, CircleAlert } from '../ui/icons';
 import type { Content, Item, QType } from '../lib/types';
 import { courseOf } from '../lib/course';
 import { plural, questionsOf, round, totals, TYPE_NAME } from '../lib/model';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp } from '../ui/icons';
 import type { Content, Level, QType, Question } from '../lib/types';
 import { courseOf, FRAMEWORKS, FW_ORDER, fwChip, leaves, LEVELS, type FwNode } from '../lib/course';
 import { emptyEntry, plural, rangeLabel, TYPE_SHORT } from '../lib/model';

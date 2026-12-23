@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Archive, ArchiveRestore, CircleCheck, Clock, Copy, EllipsisVertical, Eye, FileText, Pencil, PenLine, Plus, Search, Trash2, Users } from 'lucide-react';
+import { Archive, ArchiveRestore, CircleCheck, Clock, Copy, EllipsisVertical, Eye, FileText, Pencil, PenLine, Plus, Search, Trash2, Users } from '../ui/icons';
 import { COURSES, courseOf, courseTitle, EXAMS, YEARS } from '../lib/course';
 import { archiveBlueprint, deleteBlueprint, duplicateBlueprint, inList, restoreBlueprint, setState, startEditing, useStore, when, type Filters } from '../lib/store';
 import type { Blueprint } from '../lib/types';

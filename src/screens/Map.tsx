@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, CircleAlert, CircleCheck, CornerDownRight, Link2, Plus, Sparkle, Trash2 } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, CircleAlert, CircleCheck, CornerDownRight, Link2, Plus, Sparkle, Trash2 } from '../ui/icons';
 import type { Blueprint, Content, MapEntry, Question } from '../lib/types';
 import { courseOf, fwChip } from '../lib/course';
 import { analyse, boxMessages, emptyEntry, nextStep, plural, rangeLabel, suggestPlan, topicsOf, TYPE_SHORT, type Box } from '../lib/model';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search } from '../ui/icons';
 import type { QType } from '../lib/types';
 import { courseOf, LEVELS } from '../lib/course';
 import { BANK, paperName, usedText, type BankItem } from '../lib/bank';

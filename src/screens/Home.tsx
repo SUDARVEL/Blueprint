@@ -1,4 +1,4 @@
-import { ArrowRight, Book, CalendarDays, CircleCheck, Clock, FileText, PenLine, Plus, Users } from 'lucide-react';
+import { ArrowRight, Book, CalendarDays, CircleCheck, Clock, FileText, PenLine, Plus, Users } from '../ui/icons';
 import { useState, type ReactNode } from 'react';
 import { COURSES, courseOf, YEARS } from '../lib/course';
 import { setState, taken, useStore } from '../lib/store';

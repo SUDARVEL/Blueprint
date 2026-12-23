@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Info, RotateCw, Search } from 'lucide-react';
+import { Check, Info, RotateCw, Search } from '../ui/icons';
 import type { Content, Item, QType } from '../lib/types';
 import { courseOf } from '../lib/course';
 import { BANK, bankItem, DEFAULT_FILTER, matches, paperName, PAPERS, usedText, YEAR_SPAN, type BankFilter, type BankItem } from '../lib/bank';

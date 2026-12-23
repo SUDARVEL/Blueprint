@@ -1,4 +1,4 @@
-import { Check, Copy, Lock, Pencil } from 'lucide-react';
+import { Check, Copy, Lock, Pencil } from '../ui/icons';
 import type { Blueprint } from '../lib/types';
 import { Btn, Close, Dialog } from '../ui/kit';
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUp, Check, CircleCheck, Info, Lock, TriangleAlert, X } from 'lucide-react';
+import { ArrowUp, Check, CircleCheck, Info, Lock, TriangleAlert, X } from '../ui/icons';
 import type { Blueprint, ChangeRow, Content } from '../lib/types';
 import { courseOf } from '../lib/course';
 import { analyse, planRows, plural, rangeLabel, round, rowCount, rowType, setupProblems, spread, totals, type Spread } from '../lib/model';

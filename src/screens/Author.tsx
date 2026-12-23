@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, ChevronDown, FileText, Landmark, Menu, Pencil, Plus, Save, Sparkle, SquareCheckBig, Trash2 } from 'lucide-react';
+import { Bell, ChevronDown, FileText, Landmark, Menu, Pencil, Plus, Save, Sparkle, SquareCheckBig, Trash2 } from '../ui/icons-author';
 import type { Blueprint } from '../lib/types';
 import { COURSES, courseOf, courseTitle, EXAMS, YEARS } from '../lib/course';
 import { totals, TYPE_SHORT } from '../lib/model';

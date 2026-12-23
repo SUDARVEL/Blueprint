@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, CircleCheck, Info, Plus, Trash2, TriangleAlert } from 'lucide-react';
+import { Check, CircleCheck, Info, Plus, Trash2, TriangleAlert } from '../ui/icons';
 import type { Blueprint, QType, Setup, TypeRow } from '../lib/types';
 import { int, letter, marksOf, newRow, num, plural, pruneMap, resizeGroups, resizeSubs, round, rowCount, setupProblems, splitMarks, toCustom, totals, typedMarks, TYPE_NAME, TYPE_SHORT } from '../lib/model';
 import { changesOf, discardEditing, hasChanges, saveWork, updateBp, work } from '../lib/store';

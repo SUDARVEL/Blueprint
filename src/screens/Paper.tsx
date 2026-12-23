@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeftRight, ArrowRight, ChevronDown, ChevronRight, CirclePlus, Copy, CopyPlus, EllipsisVertical, Eye, FileText, FileUp, GripHorizontal, ImagePlus, Laptop, Link2, Pencil, Plus, Redo2, Rows2, Save, StickyNote, Trash2, Undo2, X } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, ChevronDown, ChevronRight, CirclePlus, Copy, CopyPlus, EllipsisVertical, Eye, FileText, FileUp, GripHorizontal, ImagePlus, Laptop, Link2, Pencil, Plus, Redo2, Rows2, Save, StickyNote, Trash2, Undo2, X } from '../ui/icons-author';
 import type { Item, Level, Paper as TPaper, Part, QType } from '../lib/types';
 import { courseOf, courseTitle, LEVELS } from '../lib/course';
 import { num, plural, round, TYPE_SHORT } from '../lib/model';

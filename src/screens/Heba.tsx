@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, CircleCheck, LoaderCircle, Sparkle, TriangleAlert } from 'lucide-react';
+import { Check, CircleCheck, LoaderCircle, Sparkle, TriangleAlert } from '../ui/icons';
 import type { Content, Item, Level } from '../lib/types';
 import { plural, questionsOf, TYPE_SHORT } from '../lib/model';
 import { compare, findSlot, fixPart, hebaDraft, itemsFrom, partLabel, type Issue } from '../lib/paper';

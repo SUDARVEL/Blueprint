@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, CircleCheck, Check, Copy, EllipsisVertical, Archive, ArchiveRestore, Info, Pencil } from 'lucide-react';
+import { ChevronLeft, CircleCheck, Check, Copy, EllipsisVertical, Archive, ArchiveRestore, Info, Pencil } from '../ui/icons';
 import type { Blueprint, Content } from '../lib/types';
 import { courseOf } from '../lib/course';
 import { bpTitle, cloShare, emptyEntry, plural, questionsOf, rangeLabel, realChanges, totals, TYPE_SHORT } from '../lib/model';
